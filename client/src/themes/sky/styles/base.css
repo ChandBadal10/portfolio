@@ -1,0 +1,159 @@
+/* Only the letters in बादल, चन्द and चङ्गा चेट! are in this file, 47 KB instead of 722.
+   Other Devanagari text falls back to the reader's own font. */
+@font-face {
+  font-family: 'Anek Devanagari Subset';
+  src: url('../fonts/anek-devanagari-subset.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+
+:root {
+  color-scheme: light;
+  --night: #0a0f3d;
+  --ink: #14153f;
+  --paper: #ffffff;
+  --moon: #fff6de;
+  --crimson: #d3163a;
+  --gutter: max(5vw, 18px, env(safe-area-inset-left, 0px));
+  --display: 'Anek Latin Variable', 'Anek Devanagari Subset', system-ui, sans-serif;
+  --sky-top: #16268f;
+  --sky-bot: #b9b4ee;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #16268f;
+  color: var(--paper);
+  font: 400 1.125rem/1.5 var(--display);
+  font-synthesis: none;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+svg { display: block; }
+
+h2 {
+  font-size: clamp(2.6rem, 7vw, 6.2rem);
+  font-weight: 700;
+  font-stretch: 88%;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The gradient shows on its own when WebGL is not available. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(var(--sky-top), var(--sky-bot));
+}
+
+section { position: relative; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.3rem 1.5rem 0.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--moon);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1), background 0.2s;
+}
+.button:hover { transform: scale(1.06); background: #fff; }
+.button:active { transform: scale(0.97); }
+.button:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+.plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+.plain:hover { text-decoration-color: currentColor; }
+
+/* Navigation: one pale pill that reads on every sky */
+.nav {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--moon);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 3px 18px #0a0f3d4d;
+  transform: translateX(-50%);
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 3px 15px 0;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.nav a:hover { background: #14153f1f; }
+.nav .nav-home { width: 44px; padding: 0; justify-content: center; }
+.nav-home svg { width: 34px; border-radius: 50%; }
+
+@media (max-width: 480px) {
+  .nav a { padding-inline: 10px; }
+}
+@media (max-width: 370px) {
+  .nav a { padding-inline: 7px; font-size: 0.9375rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,65 @@
+.contact { padding-top: 34vh; }
+.contact::before { content: ''; position: absolute; inset: -1px 0 auto; height: 46vh; background: linear-gradient(#1c1c6e, #1c1c6e00); pointer-events: none; }
+.contact-main { position: relative; width: min(44rem, 100% - 2 * var(--gutter)); margin-left: var(--gutter); }
+.contact-lead { max-width: 32rem; margin: 1.1rem 0 1.8rem; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+
+.message { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field:nth-of-type(3) { grid-column: 1 / -1; }
+.field label { display: block; margin-bottom: 4px; font-weight: 600; }
+input:not(.sr), textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px 10px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #fff6de;
+  color: var(--ink);
+  resize: vertical;
+}
+input::placeholder { color: #5d5b86; opacity: 1; }
+:is(input, textarea):focus-visible { outline: 3px solid #ffc21a; outline-offset: 2px; border-radius: 14px; }
+[aria-invalid] { border-color: var(--crimson) !important; }
+.field-error { display: block; margin-top: 6px; font-weight: 600; color: #ffe08a; }
+.message-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.message-end p { flex: 1 1 14rem; font-weight: 600; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 1.4rem; }
+
+/* The last rooftop, with its row of lamps */
+.roof { position: relative; margin-top: 12vh; padding-top: clamp(190px, 33svh, 330px); }
+.roof .roofs { inset: 0 0 auto; }
+.roof .roofs .b2 { fill: #0c1240; }
+.lamps { position: relative; margin-top: -2px; padding: 34px var(--gutter) 44px; background: #0c1240; }
+.lamps-head { max-width: 40rem; }
+.lamps h3 { margin-bottom: 0.4rem; font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 700; font-stretch: 90%; line-height: 1; }
+.lamps form { display: flex; gap: 10px; max-width: 26rem; margin-top: 1rem; }
+.lamps .button { flex: none; }
+.ledge {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 0 6px;
+  margin-top: 1.6rem;
+}
+.diyo { padding-bottom: 14px; text-align: center; font-size: 1rem; font-weight: 550; line-height: 1.2; overflow-wrap: anywhere; }
+.diyo svg { width: 74px; margin: 0 auto; }
+.diyo span { display: block; padding: 9px 4px 0; border-top: 5px solid #3a4390; }
+.diyo:not(:last-child) span { margin-right: -6px; padding-right: 10px; }
+.diyo-glow { fill: #ffb02e; opacity: 0.2; animation: glow 2.3s ease-in-out infinite; }
+.flame { transform-origin: 32px 40px; animation: flicker 1.7s ease-in-out infinite; }
+.diyo:nth-child(3n) .flame { animation-duration: 2.1s; animation-delay: -0.8s; }
+.diyo:nth-child(3n + 1) .flame { animation-duration: 1.4s; animation-delay: -0.3s; }
+.mine svg { animation: kindle 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes glow { 50% { opacity: 0.32; } }
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  30% { transform: scale(0.93, 1.09) rotate(3deg); }
+  65% { transform: scale(1.05, 0.92) rotate(-3deg); }
+}
+@keyframes kindle { from { transform: scale(0.2); opacity: 0; } }
+
+@media (max-width: 720px) {
+  .roof { padding-top: 17svh; }
+}
+@media (max-width: 560px) {
+  .message { grid-template-columns: minmax(0, 1fr); }
+}

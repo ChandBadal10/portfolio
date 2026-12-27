@@ -1,0 +1,113 @@
+.hero {
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+}
+
+.hero-name {
+  position: absolute;
+  top: clamp(76px, 12svh, 130px);
+  left: var(--gutter);
+  margin-left: -0.03em;
+  font-size: min(18.5vw, 33svh);
+  font-weight: 560;
+  line-height: 0.76;
+  letter-spacing: -0.035em;
+  color: #fff;
+  cursor: default;
+}
+.word { display: block; white-space: nowrap; }
+.mask { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; padding-top: 0.06em; }
+.letter { display: inline-block; font-variation-settings: 'wght' 560, 'wdth' 92; }
+
+.front-clouds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-side {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(26px, 6svh, 60px);
+  width: min(35rem, 100% - 2 * var(--gutter));
+}
+/* A little extra night behind the words, where the snow would wash them out. */
+.hero-side::before {
+  content: '';
+  position: absolute;
+  inset: -4rem -7rem -5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, #131f73d9, #131f7300);
+}
+.hero-role { margin-bottom: 0.3rem; font-size: 1.5rem; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+.hero-role + p { max-width: 31rem; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 1.1rem; }
+
+/* Rooftops, shared by the first and last sections */
+.roofs {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: clamp(190px, 33svh, 330px);
+  overflow: visible;
+}
+.roofs .b1 { fill: #1a2674; }
+.roofs .b2 { fill: #0c1240; }
+.roofs .roof { fill: #070b2c; }
+.roofs .gold { fill: #e9c46a; }
+.roofs .glow { fill: #ffcf70; }
+.roofs .line { fill: none; stroke: #0c1240; stroke-width: 4; }
+.roofs .b1 .line { stroke: #1a2674; }
+.roofs .tank { fill: #060922; }
+.roofs .tank-line { fill: none; stroke: #232e7c; stroke-width: 1.5; }
+.roofs .win { fill: #1a2467; }
+.roofs .win.lit { fill: #ffd27a; animation: window 11s steps(1) infinite; }
+@keyframes window { 0%, 100% { fill: #ffd27a; } 82% { fill: #1a2467; } 90% { fill: #ffd27a; } }
+
+.coder .hoodie { fill: #d3163a; }
+.coder .skin { fill: #d99a72; }
+.coder .hair { fill: #160f2b; }
+.coder .jeans { fill: #31409f; }
+.coder .arm { fill: none; stroke: #a70f2d; stroke-width: 8; stroke-linecap: round; }
+.coder .laptop { fill: #aab6ef; }
+.coder .screen { fill: none; stroke: #e6fbff; stroke-width: 3; stroke-linecap: round; }
+
+.coder .screen-light { animation: hum 3.2s ease-in-out infinite; }
+@keyframes hum { 50% { opacity: 0.6; } }
+
+.about {
+  display: grid;
+  align-content: center;
+  gap: 7svh;
+  min-height: 150svh;
+  padding: 45svh var(--gutter) 40svh;
+}
+.about-name { max-width: 34rem; font-size: 1.35rem; font-weight: 500; line-height: 1.4; color: #ccd5ff; }
+.about-text {
+  max-width: min(21em, 100%);
+  font-size: clamp(1.9rem, 4.7vw, 4.3rem);
+  font-weight: 600;
+  font-stretch: 90%;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+@media (min-width: 721px) {
+  /* Leaves the moon its corner. */
+  .about-text { max-width: min(21em, 70vw); }
+}
+
+@media (min-width: 721px) and (max-aspect-ratio: 1/1) {
+  .hero-name { top: 25svh; }
+  .hero-side { bottom: 28svh; }
+  .hero .roofs { height: 25svh; }
+}
+@media (max-width: 720px) {
+  .hero-name { font-size: min(33vw, 24svh); top: clamp(150px, 25svh, 230px); }
+  .hero-side { bottom: clamp(120px, 21svh, 190px); }
+  .roofs { height: 17svh; }
+  .hero-side { font-size: 1.0625rem; }
+}
