@@ -89,7 +89,7 @@ const Summit = () => (
   </>
 )
 
-const ALL = [School, College, Signpost, Goal, Desk, Summit]
+const ALL = [School, College, Goal, Desk, Signpost, Summit]
 
 export default function Landmark({ index }) {
   const Drawing = ALL[index]

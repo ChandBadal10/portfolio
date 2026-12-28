@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { profile } from '../../content'
 import { calm, gsap, useGSAP } from '../../lib/motion'
 import { Icon } from './icons'
-import { Link } from './route'
+import { Link } from '../../lib/route'
 
 export const Socials = () => (
   <>

@@ -1,5 +1,5 @@
 import { posters } from './art/Posters'
-import { Link } from './route'
+import { Link } from '../../lib/route'
 
 export default function WorkCard({ project, wide }) {
   const Poster = posters[project.id]

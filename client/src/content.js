@@ -1,12 +1,12 @@
 // Everything the site says about you lives in this file.
 
-/** 'desk' is the white sheet with your character, 'studio' is the big type, 'sky' is the illustrated day. */
-export const theme = 'desk'
+/** 'stack' is the 3D glass, 'desk' the white sheet with your character, 'studio' the big type, 'sky' the illustrated day. */
+export const theme = 'stack'
 
 export const profile = {
   name: 'Badal Chand',
   role: 'Full-stack developer in Kathmandu',
-  intro: 'I build booking platforms, hospital software and SaaS backends with MongoDB, Express, React and Node.',
+  intro: 'I work as a backend developer at Straw Holdings, building shops, booking sites and admin panels for businesses in Nepal.',
   email: 'badalchand636@gmail.com',
   github: 'https://github.com/ChandBadal10',
   linkedin: 'https://www.linkedin.com/in/badal-chand-b50272305/',
@@ -27,20 +27,85 @@ export const look = {
 
 export const facts = [
   { icon: 'study', text: 'BSc (Hons) Computer Science, Herald College Kathmandu, 2026' },
-  { icon: 'work', text: 'Full-stack developer intern at MetaTronix Solution' },
-  { icon: 'build', text: 'Building Mero Event, a marketplace for event vendors' },
+  { icon: 'work', text: 'Backend developer at Straw Holdings, after an internship at MetaTronix Solution' },
+  { icon: 'build', text: 'Client work so far: a shoe shop, a hill retreat, a restaurant and a construction company' },
   { icon: 'speak', text: 'Speaks Nepali, English and Hindi' },
 ]
 export const funFact = 'Badal means cloud, and Chand sounds like the word for moon. That is the logo.'
 
 export const whatIDo = [
   { title: 'Front end', text: 'React and Next.js with TypeScript and Tailwind CSS: search pages, booking forms, and dashboards for owners and admins.' },
-  { title: 'Back end', text: 'REST APIs in Express and NestJS, with sign-in, user roles, email and scheduled jobs.' },
+  { title: 'Back end', text: 'REST APIs in Express and NestJS, with sign-in, user roles, email and scheduled jobs, packed in Docker for the server.' },
   { title: 'Database', text: 'MongoDB with Mongoose and PostgreSQL with Prisma, from the first data model to the queries behind a dashboard.' },
 ]
 
 export const about =
-  'I like building the whole thing: the screen you tap, the API behind it and the database underneath. So far that has meant software that takes bookings, keeps patient records, counts free seats and decides who gets through the door.'
+  'I like building the whole thing: the screen you tap, the API behind it and the database underneath. So far that has meant software that sells shoes, takes bookings, plans events and counts free seats.'
+
+// Client projects from the job at Straw Holdings. Leave `link` empty while the code is private or not on GitHub yet.
+// `live` adds a "Visit the site" button; leave it empty to hide the button.
+export const workProjects = [
+  {
+    id: 'shikhar',
+    name: 'Shikhar Shoes',
+    line: 'The online shop of a shoe maker that has been in business in Nepal since 1995.',
+    body: 'A team project. I built the franchise section from end to end: the page, the application form, the API behind it, the email alert and the list the staff work from, with tests. I also reworked the product pages so every colour shows its own photos, and the home page and navigation. Teammates built the payments and the link to the stock system.',
+    stack: ['Next.js', 'TypeScript', 'Django REST', 'PostgreSQL', 'Redis', 'Docker'],
+    uses: ['React', 'Tailwind CSS'],
+    link: '',
+    live: 'https://shikharshoe.com/',
+    screens: [
+      { src: '/work/shikhar-franchise.webp', caption: 'The franchise page' },
+      { src: '/work/shikhar-shop.webp', caption: 'Filter by size and price' },
+      { src: '/work/shikhar-shoe.webp', caption: 'A shoe, its colours and sizes' },
+    ],
+  },
+  {
+    id: 'lumora',
+    name: 'Lumora Bhedetar',
+    line: 'The website of a nature retreat in the hills of eastern Nepal.',
+    body: 'A team project. I split the Express back end into clear modules, added admin accounts and visitor statistics that need no cookies, redesigned the admin panel and gave it its own address, and rebuilt the public pages with Tailwind CSS. A teammate set up the server.',
+    stack: ['Next.js', 'Express', 'SQLite', 'Tailwind CSS', 'Docker', 'Cloudflare'],
+    uses: ['React', 'Node.js'],
+    link: '',
+    live: 'https://lumoraplaces.com/',
+    screens: [
+      { src: '/work/lumora-home.webp', caption: 'The home page' },
+      { src: '/work/lumora-rooms.webp', caption: 'The rooms' },
+      { src: '/work/lumora-experiences.webp', caption: 'Things to do there' },
+    ],
+  },
+  {
+    id: 'carnival',
+    name: 'Carnival Restro & Meetings',
+    line: 'A restaurant and event venue in Kathmandu, from the menu to the party enquiry.',
+    body: 'I built the site, the API and the admin panel. Guests search the menu by category and diet, and send an enquiry for a wedding or a meeting that is emailed to them and to the venue. It is packed as four Docker containers with automatic HTTPS and nightly backups, ready for a server but not online yet.',
+    stack: ['Next.js', 'Express', 'PostgreSQL', 'Prisma', 'Docker'],
+    uses: ['React', 'Node.js', 'Tailwind CSS', 'JWT'],
+    link: '',
+    live: '',
+    screens: [
+      { src: '/work/carnival-home.webp', caption: 'The home page' },
+      { src: '/work/carnival-menu.webp', caption: 'Search the menu by category or diet' },
+      { src: '/work/carnival-events.webp', caption: 'Pick an occasion and enquire' },
+    ],
+  },
+  {
+    id: 'shilakshya',
+    name: 'Shilakshya Griha Nirman',
+    line: 'The website and admin panel of a construction company in Kathmandu.',
+    body: 'I wrote all of the code, and the look follows the site the company already had. Behind the pages are about 145 API routes and 24 tables: projects, services, blog, gallery and team, plus leads, visitor statistics and search settings. Sign-in uses refresh tokens that change on every use, and a one-time code resets the password.',
+    stack: ['Next.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'JWT'],
+    uses: ['React', 'Node.js', 'Tailwind CSS'],
+    link: 'https://github.com/badalchand2026/Shilakshya',
+    live: '',
+    screens: [
+      { src: '/work/shilakshya-home.webp', caption: 'The home page' },
+      { src: '/work/shilakshya-services.webp', caption: 'Services, sorted by stage' },
+      { src: '/work/shilakshya-about.webp', caption: 'About the company' },
+    ],
+  },
+]
 
 // Team projects from the internship. The text covers your part only.
 // `live` adds a "Visit the site" button; leave it empty to hide the button.
@@ -165,12 +230,6 @@ export const trail = [
     text: 'The degree starts here, and so does most of what follows.',
   },
   {
-    when: 'February 2025',
-    title: 'First repositories',
-    where: 'GitHub',
-    text: 'A movie search, a weather app and tic-tac-toe, all inside one week.',
-  },
-  {
     when: 'November 2025',
     title: 'VenueGo begins',
     where: 'Final-year project',
@@ -186,23 +245,33 @@ export const trail = [
     when: 'June 2026',
     title: 'Graduated',
     where: 'Herald College Kathmandu',
-    text: 'Since then, mostly TypeScript: hospital software, SaaS accounts, multi-tenant platforms and Mero Event.',
+    text: 'After it, QuickDine, hospital software and sign-in systems of my own, mostly in TypeScript.',
+  },
+  {
+    when: 'November 2026',
+    title: 'Backend developer',
+    where: 'Straw Holdings',
+    text: 'Four client projects so far: Shikhar Shoes, Lumora Bhedetar, Shilakshya and Carnival Restro & Meetings.',
   },
 ]
 
-// Studio theme: the experience chart. Leave `end` empty for something still going on.
+// The jobs and studies on the resume page, and the studio theme's chart. Leave `end` empty for something still going on.
 export const timeline = [
   { what: '+2 Science', where: 'BridgeWater International Secondary School', kind: 'study', start: '2021-07', end: '2023-06' },
   { what: 'BSc (Hons) Computer Science', where: 'Herald College Kathmandu', kind: 'study', start: '2023-12', end: '2026-06' },
   { what: 'VenueGo', where: 'Final-year project', kind: 'project', start: '2025-11', end: '2026-05' },
-  { what: 'Full-stack developer intern', where: 'MetaTronix Solution', kind: 'work', start: '2026-03', end: '' },
+  { what: 'Full-stack developer intern', where: 'MetaTronix Solution', kind: 'work', start: '2026-03', end: '2026-10' },
   { what: 'QuickDine, Hospital, SaaS, Mero Event', where: 'Own projects', kind: 'project', start: '2026-07', end: '2026-11' },
+  { what: 'Backend developer', where: 'Straw Holdings', kind: 'work', start: '2026-11', end: '' },
 ]
+
+export const job =
+  'At Straw Holdings I build client sites and the systems behind them: APIs, databases, admin panels and, for Carnival, the Docker setup that runs it.'
 
 export const internship =
   'At MetaTronix I worked on two team projects: Stem Innovation Nepal, where I took features from the API to the finished interface, and the back end of Himanshi Biomedical. Everything went through branches, code review and pull requests.'
 
-export const alsoUsed = ['JavaScript', 'Svelte', 'C', 'MySQL', 'Firebase', 'Git', 'GitHub', 'Postman', 'Jira']
+export const alsoUsed = ['JavaScript', 'Svelte', 'C', 'MySQL', 'Firebase', 'Git', 'GitHub', 'Docker', 'Cloudflare', 'Postman', 'Jira']
 
 // Sky theme only, from here down.
 export const kiteGroups = {

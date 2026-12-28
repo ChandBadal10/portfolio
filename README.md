@@ -1,15 +1,18 @@
 # Badal Chand, portfolio
 
-A MERN portfolio (MongoDB, Express 5, React 19, Node) with GSAP and Lenis for motion. It comes with three designs:
+A MERN portfolio (MongoDB, Express 5, React 19, Node) with GSAP and Lenis for motion. It comes with four designs:
 
-- **desk** (the default): a white sheet with your character, a desk that builds itself as you scroll, dark mode,
+- **stack** (the default): your name with the projects circling it in 3D, as sheets of glass a visitor can turn and press. Further down every project
+  opens into three sheets, for its screen, its API and its database. Drawn with WebGL (`ogl`). Without WebGL, or for people who
+  asked for less motion, the projects are a plain list.
+- **desk**: a white sheet with your character, a desk that builds itself as you scroll, dark mode,
   and separate Works, Resume and Code pages. The resume prints to one A4 page.
 - **studio**: white, typographic, with real screens of the projects. The letters of the name
   squeeze together to open a window onto each one.
 - **sky**: an illustrated day over Kathmandu, from a moonlit night to dusk, drawn with a WebGL shader.
 
 To switch, change `theme` at the top of `client/src/content.js`. To preview another one without changing
-anything, add `?theme=desk`, `?theme=studio` or `?theme=sky` to the address. Visitors only download the design they see.
+anything, add `?theme=stack`, `?theme=desk`, `?theme=studio` or `?theme=sky` to the address. Visitors only download the design they see.
 
 ## Run it
 
@@ -27,20 +30,23 @@ npm run dev     # site on http://localhost:5173, API on http://localhost:5080
 | What | Where |
 | --- | --- |
 | Name, intro, links, projects, dates, skills | `client/src/content.js` |
-| Your photo (desk) | Put it in `client/public`, then set `profile.photo` in `content.js` |
+| Which projects the stack design shows, and their order | `all` in `client/src/themes/stack/parts.jsx` |
+| The routes and data on the glass sheets | `client/src/data/layers.js` |
+| Stack colours | Top of `client/src/themes/stack/stack.css` |
+| Your photo (stack and desk) | Put it in `client/public`, then set `profile.photo` in `content.js` |
 | Your character's skin, hair, hoodie, glasses and beard (desk) | `look` in `content.js` |
 | Desk colours, light and dark | Top of `client/src/themes/desk/desk.css` |
-| Tech logos on the resume (desk) | `client/src/themes/desk/pages/Resume.jsx` |
-| Internship projects (desk) | `internshipProjects` in `content.js`; fill in `live` to show a "Visit the site" button |
-| Screens of the projects | `client/public/work` (1800 × 1125), listed under `screens` in `content.js` |
+| Tech logos (stack and desk) | `client/src/lib/tech.js` |
+| Client and internship projects (stack and desk) | `workProjects` and `internshipProjects` in `content.js`; fill in `live` or `link` to show a button for the site or the code |
+| Screens of the projects | `client/public/work` (1800 × 1125), listed under `screens` in `content.js`. The first one also stands in the ring; a copy of 800 × 500 with the same name in `work/small` makes the first page load faster |
 | CV button | Put a PDF in `client/public`, then set `profile.cv` in `content.js` |
 | Studio colours and type | `client/src/themes/studio/studio.css` |
 | Hospital endpoints, Mero Event data model | `client/src/data/hospital.js`, `client/src/data/mero-event.js` |
 | Sky illustrations and colours | `client/src/themes/sky/scenes`, `client/src/themes/sky/lib/phases.js` |
 
-The project screens show sample data, not real customers.
+Shikhar and Lumora are photographed from their live sites, Carnival and Shilakshya from a copy on a computer. The other screens show sample data, not real customers.
 
-The code list (desk and studio) and the mountains (sky) come from your public GitHub repos. The server refreshes them once a day. If the API is
+The code list (stack, desk and studio) and the mountains (sky) come from your public GitHub repos. The server refreshes them once a day. If the API is
 down, the page falls back to `client/src/data/repos.json`.
 
 The site supports browsers from about 2021 on (`build.target` in `client/vite.config.js`). If its code does not load, visitors see the plain

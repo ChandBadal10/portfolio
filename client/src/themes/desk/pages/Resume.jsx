@@ -1,24 +1,16 @@
-import {
-  siC, siCloudinary, siCss, siExpress, siFirebase, siGit, siGithub, siHtml5, siJavascript, siJira, siJsonwebtokens, siMongodb, siMongoose, siMysql,
-  siNestjs, siNextdotjs, siNodedotjs, siPostgresql, siPostman, siPrisma, siReact, siSvelte, siSwagger, siTailwindcss, siTypescript,
-} from 'simple-icons'
 import { useRef } from 'react'
-import { internship, internshipProjects, profile, projects, timeline } from '../../../content'
+import { internship, internshipProjects, job, profile, projects, timeline, workProjects } from '../../../content'
 import { useGSAP } from '../../../lib/motion'
 import { Icon } from '../icons'
 import { arrive, Title } from '../parts'
-import { Link } from '../route'
-
-const TECH = [
-  ['Front end', [siReact, siNextdotjs, siTypescript, siJavascript, siTailwindcss, siSvelte, siHtml5, siCss]],
-  ['Back end and data', [siNodedotjs, siExpress, siNestjs, siMongodb, siMongoose, siPostgresql, siPrisma, siMysql, siJsonwebtokens, siSwagger]],
-  ['Everything else', [siGit, siGithub, siPostman, siJira, siFirebase, siCloudinary, siC]],
-]
-const NAMES = { 'JSON Web Tokens': 'JWT' }
+import { Link } from '../../../lib/route'
+import { NAMES, TECH } from '../../../lib/tech'
 
 const month = (ym) => new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym}-01T00:00Z`))
 const span = (t) => (t.end ? `${month(t.start)} to ${month(t.end)}` : `Since ${month(t.start)}`)
 const of = (kind) => timeline.filter((t) => t.kind === kind).reverse()
+
+const jobs = { 'Straw Holdings': [job, workProjects], 'MetaTronix Solution': [internship, internshipProjects] }
 
 export default function Resume() {
   const root = useRef(null)
@@ -41,8 +33,8 @@ export default function Resume() {
           <div>
             <h3>{t.what}</h3>
             <p>{t.where}</p>
-            <p>{internship}</p>
-            <ul>{internshipProjects.map((p) => <li key={p.id}><Link to={`/works#${p.id}`}>{p.name}</Link>{p.stack.slice(0, 4).join(', ')}</li>)}</ul>
+            <p>{jobs[t.where][0]}</p>
+            <ul>{jobs[t.where][1].map((p) => <li key={p.id}><Link to={`/works#${p.id}`}>{p.name}</Link>{p.stack.slice(0, 4).join(', ')}</li>)}</ul>
           </div>
         </div>
       ))}

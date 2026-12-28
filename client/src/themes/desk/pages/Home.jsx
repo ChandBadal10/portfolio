@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { about, facts, funFact, internship, internshipProjects, profile, projects } from '../../../content'
+import { about, facts, funFact, internship, internshipProjects, job, profile, projects, workProjects } from '../../../content'
 import { useGSAP } from '../../../lib/motion'
 import Portrait from '../art/Portrait'
 import Contact from '../Contact'
@@ -33,11 +33,13 @@ export default function Home() {
         <div className="me-readme">
           <Title>Read me</Title>
           <p>{about}</p>
-          <p>{internship}</p>
+          <p>{job} {internship}</p>
         </div>
       </section>
       <section>
         <Title sub="Screens show sample data">My works</Title>
+        <h3 className="group">From my job at Straw Holdings</h3>
+        <div className="cards">{workProjects.map((p) => <WorkCard key={p.id} project={p} />)}</div>
         <h3 className="group">From my internship at MetaTronix</h3>
         <div className="cards">{internshipProjects.map((p) => <WorkCard key={p.id} project={p} />)}</div>
         <h3 className="group">My own web applications</h3>

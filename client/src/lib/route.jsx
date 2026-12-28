@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { jumpTo, scrollTo } from '../../lib/motion'
+import { jumpTo, scrollTo } from './motion'
 
 const listeners = new Set()
 const tell = () => listeners.forEach((fn) => fn())
@@ -20,15 +20,21 @@ export function place() {
   jumpTo(history.state?.y ?? (known ? location.hash : 0))
 }
 
+// A theme can cover the page while it changes. It is given the change and must call it.
+let cover = (change) => change()
+export const setCover = (fn) => (cover = fn ?? ((change) => change()))
+
 export function go(to) {
   const [page, hash] = to.split('#')
   if (page === path()) {
     if (hash) history.replaceState(history.state, '', `${page}${location.search}#${hash}`)
     return scrollTo(hash ? `#${hash}` : 0)
   }
-  history.replaceState({ y: scrollY }, '')
-  history.pushState(null, '', `${page}${location.search}${hash ? `#${hash}` : ''}`)
-  tell()
+  cover(() => {
+    history.replaceState({ y: scrollY }, '')
+    history.pushState(null, '', `${page}${location.search}${hash ? `#${hash}` : ''}`)
+    tell()
+  })
 }
 
 export function Link({ to, children, ...props }) {

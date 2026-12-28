@@ -8,7 +8,7 @@ import Home from './pages/Home'
 import Resume from './pages/Resume'
 import Works from './pages/Works'
 import { Socials } from './parts'
-import { Link, place, usePath } from './route'
+import { Link, place, usePath } from '../../lib/route'
 
 const PAGES = {
   '/': { Page: Home, title: `${profile.name}, ${profile.role.replace('Full', 'full')}` },

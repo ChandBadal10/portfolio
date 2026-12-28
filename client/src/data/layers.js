@@ -1,0 +1,81 @@
+// What is behind each project's screen. The routes and fields are copied from the project's own code.
+// Shikhar and Lumora are private, so only routes that any visitor's browser can call are listed for them.
+export const layers = {
+  shikhar: {
+    screen: 'Next.js, TypeScript, Tailwind CSS',
+    api: 'Django REST, Redis',
+    data: 'PostgreSQL',
+    routes: [['POST', '/franchise-inquiries'], ['GET', '/store-products'], ['GET', '/store-products/:id'], ['GET', '/product-categories'], ['GET', '/site/stores']],
+    models: [['FranchiseInquiry', 'name, phone, status'], ['Product', 'name, features, category'], ['Variant', 'size, color, stock'], ['Order', 'identifier, customer, status']],
+  },
+  lumora: {
+    screen: 'Next.js, Tailwind CSS',
+    api: 'Express, in Docker',
+    data: 'SQLite',
+    routes: [['GET', '/rooms'], ['GET', '/rooms/:slug'], ['POST', '/enquiries'], ['POST', '/track'], ['GET', '/settings']],
+    models: [['rooms', 'title, amenities, gallery'], ['enquiries', 'check_in, check_out, room'], ['page_views', 'path, referrer, device'], ['users', 'name, email, role']],
+  },
+  carnival: {
+    screen: 'Next.js, Tailwind CSS',
+    api: 'Express, Docker, Caddy',
+    data: 'PostgreSQL, Prisma',
+    routes: [['GET', '/menu'], ['GET', '/menu/featured'], ['POST', '/private-events/enquiries'], ['PATCH', '/menu/admin/items/:id'], ['PATCH', '/settings']],
+    models: [['MenuItem', 'name, price, dietaryTags'], ['PrivateEventEnquiry', 'eventType, eventDate, guestCount'], ['GalleryImage', 'title, isPublished, sortOrder'], ['RefreshToken', 'tokenHash, expiresAt, revokedAt']],
+  },
+  shilakshya: {
+    screen: 'Next.js, TypeScript, Tailwind CSS',
+    api: 'Express, JWT, Zod',
+    data: 'PostgreSQL, Prisma',
+    routes: [['GET', '/projects/:slug'], ['POST', '/contact'], ['PATCH', '/contact/admin/:id/status'], ['POST', '/analytics/collect'], ['POST', '/auth/refresh']],
+    models: [['Project', 'title, slug, completionDate'], ['ContactInquiry', 'fullName, serviceRequired, status'], ['AnalyticsEvent', 'type, visitorId, scrollDepth'], ['RefreshToken', 'tokenHash, expiresAt']],
+  },
+  venuego: {
+    screen: 'React, Tailwind CSS',
+    api: 'Express, JWT, eSewa',
+    data: 'MongoDB',
+    routes: [['GET', '/bookings/slots'], ['POST', '/bookings/create'], ['POST', '/payment/generate-signature'], ['POST', '/admin/venue/approve'], ['GET', '/dashboard/owner']],
+    models: [['Booking', 'date, startTime, reminderTime, status'], ['AddVenue', 'price, capacity, bookedCount'], ['Venue', 'category, location, status'], ['Trainer', 'specialization, slots']],
+  },
+  stem: {
+    screen: 'Next.js, Tailwind CSS',
+    api: 'NestJS, ImageKit',
+    data: 'MongoDB',
+    routes: [['GET', '/lab'], ['GET', '/lab/:id'], ['POST', '/lab-item'], ['PATCH', '/lab-item/:id'], ['POST', '/contact']],
+    models: [['Lab', 'title, price, labItems'], ['LabItem', 'specification, price, quantity'], ['LabCategory', 'name, description'], ['Contact', 'school, emailOrPhone, message']],
+  },
+  restaurants: {
+    screen: 'React, TypeScript, Tailwind CSS',
+    api: 'Express, JWT, Cloudinary',
+    data: 'MongoDB',
+    routes: [['GET', '/restaurants'], ['GET', '/restaurants/:id/availability'], ['POST', '/booking'], ['PUT', '/owner/bookings/:id/status'], ['PUT', '/admin/restaurants/:id/approve']],
+    models: [['Booking', 'date, time, guests, status'], ['Restaurant', 'cuisine, availableSlots, totalSeats'], ['User', 'name, email, role']],
+  },
+  himanshi: {
+    screen: 'Built by a teammate',
+    api: 'NestJS, JWT, ImageKit',
+    data: 'MongoDB',
+    routes: [['GET', '/products'], ['POST', '/products'], ['PATCH', '/products/:id'], ['POST', '/auth/refresh'], ['GET', '/blog/:slug']],
+    models: [['Product', 'name, price, stock, images'], ['Admin', 'email, refreshTokenId, isActive'], ['Blog', 'slug, category, isPublished']],
+  },
+  hospital: {
+    screen: 'Next.js, sign-in so far',
+    api: 'NestJS, JWT, Swagger',
+    data: 'MongoDB',
+    routes: [['POST', '/patients'], ['PATCH', '/patients/:id/delete'], ['PATCH', '/patients/:id/restore'], ['POST', '/laboratory-orders'], ['POST', '/prescriptions']],
+    models: [['Patient', 'bloodGroup, allergies, medicalHistory'], ['Doctor', 'specialization, availableDays'], ['MedicalRecord', 'diagnosis, treatment, vitalSigns'], ['Prescription', 'medicines, notes']],
+  },
+  saas: {
+    screen: 'Next.js, Tailwind CSS',
+    api: 'NestJS, JWT',
+    data: 'PostgreSQL, Prisma',
+    routes: [['POST', '/auth/register'], ['POST', '/auth/verify-email'], ['POST', '/auth/refresh'], ['POST', '/auth/verify-reset-otp'], ['PATCH', '/users/:id/status']],
+    models: [['User', 'role, isActive, refreshTokenHash'], ['VerificationToken', 'tokenHash, expiresAt, used'], ['PasswordResetToken', 'tokenHash, attempts'], ['OtpRequest', 'userId, createdAt']],
+  },
+  'mero-event': {
+    screen: 'Next.js, sign-in so far',
+    api: 'NestJS, JWT',
+    data: 'PostgreSQL, Prisma',
+    routes: [['POST', '/auth/vendor/register'], ['POST', '/auth/vendor/login'], ['POST', '/auth/vendor/refresh'], ['POST', '/auth/admin/login'], ['GET', '/health/database']],
+    models: [['Event', 'title, eventDate, guestCount'], ['EventRequest', 'items, photos, responseDeadline'], ['Bid', 'items, totalAmount, validUntil'], ['Booking', 'bookingAmount, confirmedAt']],
+  },
+}

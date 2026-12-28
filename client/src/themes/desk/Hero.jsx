@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { profile } from '../../content'
 import { calm, gsap, useGSAP } from '../../lib/motion'
 import Portrait from './art/Portrait'
-import { go } from './route'
+import { go } from '../../lib/route'
 
 export default function Hero() {
   const root = useRef(null)

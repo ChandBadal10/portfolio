@@ -4,12 +4,13 @@ import { theme } from './content'
 
 // Each theme is its own bundle, so visitors only download the one they see.
 const themes = new Map([
+  ['stack', () => import('./themes/stack')],
   ['desk', () => import('./themes/desk')],
   ['studio', () => import('./themes/studio')],
   ['sky', () => import('./themes/sky')],
 ])
 
-// Add ?theme=desk, ?theme=studio or ?theme=sky to the address to preview another one.
+// Add ?theme=stack, ?theme=desk, ?theme=studio or ?theme=sky to the address to preview another one.
 const asked = new URLSearchParams(location.search).get('theme')
 const load = themes.get(asked) ?? themes.get(theme)
 
