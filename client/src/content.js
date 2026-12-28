@@ -42,6 +42,31 @@ export const whatIDo = [
 export const about =
   'I like building the whole thing: the screen you tap, the API behind it and the database underneath. So far that has meant software that sells shoes, takes bookings, plans events and counts free seats.'
 
+// Stack theme: the folding screen beside your photo. `projects` are ids from the lists below.
+export const chapters = [
+  {
+    label: 'Now',
+    title: 'Backend developer',
+    where: 'Straw Holdings, since November 2026',
+    text: 'I build client sites and the systems behind them: APIs, databases, admin panels and, for Carnival, the Docker setup that runs it.',
+    projects: ['shikhar', 'lumora', 'carnival', 'shilakshya'],
+  },
+  {
+    label: 'Before',
+    title: 'Full-stack developer intern',
+    where: 'MetaTronix Solution, March to October 2026',
+    text: 'I took features of Stem Innovation Nepal from the API to the finished interface, and worked on the back end of Himanshi Biomedical. Everything went through code review.',
+    projects: ['stem', 'himanshi'],
+  },
+  {
+    label: 'Study',
+    title: 'BSc (Hons) Computer Science',
+    where: 'Herald College Kathmandu, 2023 to 2026',
+    text: 'My final-year project was a booking site for sports venues and trainers. I speak Nepali, English and Hindi.',
+    projects: ['venuego'],
+  },
+]
+
 // Client projects from the job at Straw Holdings. Leave `link` empty while the code is private or not on GitHub yet.
 // `live` adds a "Visit the site" button; leave it empty to hide the button.
 export const workProjects = [

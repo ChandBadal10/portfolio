@@ -16,6 +16,7 @@ export default function Home() {
   const stage = useRef(null)
   const cases = useRef(null)
   const contact = useRef(null)
+  const [form] = useState({ slot: null, el: null, face: 0 })
   const [lost, setLost] = useState(false)
   // Without 3D, or when someone asked for less motion, the projects are a plain list.
   const [plain, setPlain] = useState(calm)
@@ -38,7 +39,7 @@ export default function Home() {
     font.catch(() => {}).then(() => {
       if (gone) return
       try {
-        stage.current = createStage(canvas, all.map((p) => p.screens[0].src), [null, ...all.map((p) => sheetsOf(p, layers[p.id])), contactSheets], { onLost: fail })
+        stage.current = createStage(canvas, all.map((p) => p.screens[0].src), [null, ...all.map((p) => sheetsOf(p, layers[p.id])), contactSheets(form)], { onLost: fail, form })
         stage.current.begin()
       } catch (err) {
         console.warn('No 3D here:', err.message)
@@ -66,8 +67,8 @@ export default function Home() {
         const name = document.querySelector('.name').getBoundingClientRect()
         s.want.frame = { mid: name.top + name.height / 2, half: name.height / 2, unit: document.querySelector('.orbit').offsetHeight / 1.2 }
         s.want.show = !covered
-        // On a phone the stack stands above the text, so it has to leave with it.
-        s.want.lift = !isWide() && end < 0 ? -end / vh : 0
+        // On a phone the last project stands above its text, so it has to leave with it.
+        s.want.lift = !isWide() && rect && rect.bottom < vh ? (vh - rect.bottom) / vh : 0
       }
       if (end < vh || covered) {
         if (s && s.want.at !== LAST) {
@@ -120,7 +121,7 @@ export default function Home() {
         <Hero stage={stage} lost={lost} />
         {plain ? <section id="works" className="page works" data-tone="dark"><WorkList /></section> : <Cases ref={cases} active={active} open={open} />}
         <About />
-        <Contact ref={contact} stage={stage} item={LAST} />
+        <Contact ref={contact} stage={stage} item={LAST} form={form} lost={lost} />
       </div>
     </>
   )

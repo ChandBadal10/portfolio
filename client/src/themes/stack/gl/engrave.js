@@ -9,15 +9,16 @@ const FONT = '"Mona Sans Variable", "Segoe UI", Roboto, sans-serif'
 const SHARP = ['#f00', '#00f']
 const GLOW = ['#0f0', '#0f0']
 
-function sheet(shrink, pens) {
+function sheet(shrink, pens, wide = W) {
   const canvas = document.createElement('canvas')
-  canvas.width = Math.round(W / shrink)
+  canvas.width = Math.round(wide / shrink)
   canvas.height = Math.round(H / shrink)
   const c = canvas.getContext('2d', { alpha: false })
   c.imageSmoothingQuality = 'high'
   c.scale(1 / shrink, 1 / shrink)
   c.lineWidth = 5
   c.pens = pens
+  c.wide = wide
   return pen(c)
 }
 
@@ -27,22 +28,22 @@ function pen(c, lit = false, cut = false) {
   return c
 }
 
-function engrave(draw) {
-  const out = sheet(DETAIL, SHARP)
+function engrave(draw, wide = W) {
+  const out = sheet(DETAIL, SHARP, wide)
   draw(out)
-  const near = sheet(8, GLOW)
+  const near = sheet(8, GLOW, wide)
   draw(near)
-  const far = sheet(32, GLOW)
-  far.drawImage(near.canvas, 0, 0, W, H)
+  const far = sheet(32, GLOW, wide)
+  far.drawImage(near.canvas, 0, 0, wide, H)
   out.globalCompositeOperation = 'lighter'
   for (const [c, strength] of [[near, 0.5], [far, 0.8]]) {
     out.globalAlpha = strength
-    out.drawImage(c.canvas, 0, 0, W, H)
+    out.drawImage(c.canvas, 0, 0, wide, H)
   }
   return out.canvas
 }
 
-function text(c, words, x, y, size, { weight = 500, room = W - x - 70, alpha = 1, align = 'left' } = {}) {
+function text(c, words, x, y, size, { weight = 500, room = c.wide - x - 70, alpha = 1, align = 'left' } = {}) {
   c.font = `${weight} ${size}px ${FONT}`
   const wide = c.measureText(words).width
   if (wide > room) c.font = `${weight} ${Math.floor((size * room) / wide)}px ${FONT}`
@@ -116,45 +117,38 @@ export const signIn = (name) =>
     text(pen(c, false, true), 'Sign in', 220, 679, 40, { weight: 650, align: 'center' })
   })
 
-/** A route and the checks it makes. `done` of them are lit, and `refused` marks the last one as failed. */
-export const checks = (route, steps, { done = 0, refused = false } = {}) =>
-  engrave((c) => {
-    text(c, 'API', LEFT, 150, 120, { weight: 650 })
-    text(c, 'POST', LEFT, 262, 34, { weight: 650, alpha: 0.75 })
-    text(c, route, LEFT + 110, 262, 48)
+/* The two sheets behind the contact form. `ratio` is their width for a height of 1, the same as the form's. Only their right part can be seen, from `from` on when the form is wide. */
+const behind = (ratio, from, draw) => {
+  const wide = H * ratio
+  const left = wide * (ratio > 1.1 ? from : 0.42)
+  return engrave((c) => draw(c, left, wide - left - 34), wide)
+}
+
+/** The checks the API makes. `done` of them are lit, and `refused` marks the last one as failed. */
+export const checks = (ratio, steps, { done = 0, refused = false } = {}) =>
+  behind(ratio, 0.715, (c, left, room) => {
+    text(c, 'API', left, 170, 110, { weight: 650, room })
+    // One size for all, set by the longest.
+    c.font = `500 42px ${FONT}`
+    const size = Math.floor(42 * Math.min(1, (room - 58) / Math.max(...steps.map((s) => c.measureText(s).width))))
     steps.forEach((step, i) => {
-      const y = 392 + i * 105
+      const y = 330 + i * 120
       const on = i < done
       pen(c, on)
-      if (on) mark(c, LEFT, y, !(refused && i === done - 1))
-      else round(c, LEFT, y - 34, 36, 36, 9)
-      text(c, step, LEFT + 74, y, 48, { alpha: on ? 1 : 0.8 })
+      if (on) mark(c, left, y, !(refused && i === done - 1))
+      else round(c, left, y - 34, 36, 36, 9)
+      text(c, step, left + 58, y - 2, size, { alpha: on ? 1 : 0.85, room: room })
     })
   })
 
-export const letter = () =>
-  engrave((c) => {
-    text(c, 'Message', 90, 180, 116, { weight: 650 })
-    round(c, 90, 260, 530, 110, 20)
-    text(c, 'Name', 128, 330, 42, { alpha: 0.6 })
-    round(c, 655, 260, 530, 110, 20)
-    text(c, 'Email', 693, 330, 42, { alpha: 0.6 })
-    round(c, 90, 410, 1095, 300, 20)
-    for (const [y, w] of [[490, 860], [550, 940], [610, 520]]) {
-      c.globalAlpha = 0.5
-      c.fillRect(128, y, w, 5)
-    }
-    c.globalAlpha = 1
-  })
-
-export const inbox = ({ arrived } = {}) =>
-  engrave((c) => {
-    text(c, 'My inbox', DEEP, 150, 120, { weight: 650 })
+export const inbox = (ratio, { arrived } = {}) =>
+  behind(ratio, 0.775, (c, left, room) => {
+    text(c, 'My inbox', left, 170, 84, { weight: 650, room })
     pen(c, arrived)
-    round(c, DEEP, 270, 570, 370, 30)
+    round(c, left, 290, room, room * 0.66, 24)
     c.beginPath()
-    c.moveTo(DEEP + 14, 292)
-    c.lineTo(DEEP + 285, 485)
-    c.lineTo(DEEP + 556, 292)
+    c.moveTo(left + 12, 308)
+    c.lineTo(left + room / 2, 290 + room * 0.38)
+    c.lineTo(left + room - 12, 308)
     c.stroke()
   })

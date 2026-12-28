@@ -24,13 +24,13 @@ export const face = {
   vertex,
   fragment: `${head}
 uniform sampler2D tMap;
-uniform float uPhoto, uReady, uRing;
+uniform float uPhoto, uReady, uRing, uWide, uSolid;
 uniform vec2 uHit;
 uniform vec3 uPulse;
 const float R = .05;
-float box(vec2 p) { vec2 q = abs(p) - vec2(.8, .5) + R; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - R; }
+float box(vec2 p) { vec2 q = abs(p) - vec2(uWide, .5) + R; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - R; }
 void main() {
-  vec2 p = (vUv - .5) * vec2(1.6, 1.);
+  vec2 p = (vUv - .5) * vec2(uWide * 2., 1.);
   float d = box(p), aa = fwidth(d);
   float mask = 1. - smoothstep(-aa, aa * .4, d);
   vec4 t = texture(tMap, vUv, uMirror * 3.) * uReady;
@@ -48,7 +48,7 @@ void main() {
   glass += (uColor * t.g * .62 + mix(uColor, vec3(1.), .62) * t.r) * base;
   glass = mix(glass, uPulse, t.b);
   glass += uColor * uFlare * (.16 + edge * .5 + t.r * .4);
-  float solid = .34 + .5 * max(t.r, t.b);
+  float solid = max(.34 + .5 * max(t.r, t.b), uSolid);
 
   vec3 photo = t.rgb * (1. - .22 * graze) + vec3(1.) * sheen * .05 + uColor * (rim * .8 + uFlare * .1);
   vec3 color = mix(glass, photo, uPhoto * uReady);
@@ -92,12 +92,12 @@ export const spill = {
   fragment: `${head}
 uniform vec3 uColors[3];
 uniform float uFlares[3];
-uniform float uGap;
+uniform float uGap, uWide;
 void main() {
   vec3 sum = vec3(0.);
   for (int i = 0; i < 3; i++) {
     float z = uGap * float(1 - i);
-    float d = length(vec2(max(0., abs(vP.x) - .8), vP.y + z));
+    float d = length(vec2(max(0., abs(vP.x) - uWide), vP.y + z));
     sum += uColors[i] * (.10 * exp(-d * 1.9) + .16 * exp(-d * 8.)) * (1. + uFlares[i] * 1.6);
   }
   frag = vec4(sum, 0.) * uFade;
