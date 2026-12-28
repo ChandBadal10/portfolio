@@ -70,7 +70,7 @@ function Screen() {
     <div className="screen">
       {profile.photo && (
         <div className="panel me">
-          <img src={profile.photo} alt={profile.name} width="700" height="800" />
+          <img src={profile.photo} alt={profile.name} width="441" height="504" />
           <p><Logo /><span>{funFact}</span></p>
         </div>
       )}

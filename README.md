@@ -38,7 +38,7 @@ npm run dev     # site on http://localhost:5173, API on http://localhost:5080
 | Desk colours, light and dark | Top of `client/src/themes/desk/desk.css` |
 | Tech logos (stack and desk) | `client/src/lib/tech.js` |
 | Client and internship projects (stack and desk) | `workProjects` and `internshipProjects` in `content.js`; fill in `live` or `link` to show a button for the site or the code |
-| Screens of the projects | `client/public/work` (1800 × 1125), listed under `screens` in `content.js`. The first one also stands in the ring; a copy of 800 × 500 with the same name in `work/small` makes the first page load faster |
+| Screens of the projects | `client/public/work` (1800 × 1125), listed under `screens` in `content.js`. Phones get their own picture with the same name in `work/phone`: the page as a phone shows it (390 wide, saved as 1080 × 1350). The first screen also stands in the 3D scene and needs two more copies: `work/small` (1040 × 650) for computers, and `work/close` (a window about 900 wide, saved as 1200 × 750) for phones, so its text stays readable |
 | CV button | Put a PDF in `client/public`, then set `profile.cv` in `content.js` |
 | Studio colours and type | `client/src/themes/studio/studio.css` |
 | Hospital endpoints, Mero Event data model | `client/src/data/hospital.js`, `client/src/data/mero-event.js` |

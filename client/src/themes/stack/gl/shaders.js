@@ -33,7 +33,8 @@ void main() {
   vec2 p = (vUv - .5) * vec2(uWide * 2., 1.);
   float d = box(p), aa = fwidth(d);
   float mask = 1. - smoothstep(-aa, aa * .4, d);
-  vec4 t = texture(tMap, vUv, uMirror * 3.) * uReady;
+  // A picture is read half a step sharper than its size asks for, so its small text stays crisp.
+  vec4 t = texture(tMap, vUv, uMirror * 3. - .5 * uPhoto) * uReady;
   vec3 V = normalize(cameraPosition - vW), N = normalize(vN);
   if (dot(N, V) < 0.) N = -N;
   vec3 r = reflect(-V, N);

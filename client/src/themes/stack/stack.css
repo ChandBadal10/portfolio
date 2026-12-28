@@ -303,6 +303,8 @@ p { text-wrap: pretty; }
   .me p { flex-direction: column; align-items: flex-start; }
 }
 @media (min-width: 640px) and (max-width: 1119px) { .panel:not(.me) { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } }
+/* The phone pictures are upright. */
+@media (max-width: 639px) { .gallery > div { aspect-ratio: 4 / 5; } }
 @media (max-width: 620px) {
   .brand span, .top-write { display: none !important; }
   .top nav { gap: 1.25rem; }

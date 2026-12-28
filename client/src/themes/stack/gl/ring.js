@@ -117,6 +117,7 @@ export function createRing({ scene, mesh, blank, floor, foot, colors, still }, c
       }
     }
     const turned = mix(spin, Math.round(spin / TURN) * TURN, smooth(0, 0.5, left)) - (1 - intro) * 1.9
+    ring.turned = turned
     const radius = RADIUS * mix(0.3, 1, intro) * (1 + smooth(0, 0.8, left) * 1.3)
     for (const p of panels) {
       const a = turned + (p.i / count) * TURN

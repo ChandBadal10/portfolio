@@ -134,6 +134,8 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
   /* Textures: only the stacks near the current one stay in memory. */
   const blank = new Texture(gl)
   const small = matchMedia('(max-width: 899px)').matches
+  // On a phone the sheets are small, so they carry pictures of a smaller window, where the text is larger.
+  const close = (src) => src.replace('/work/', '/work/close/')
   const loaded = new Map()
   const queue = [] // one sheet is prepared per frame, so scrolling stays smooth
   const toTexture = (image) => new Texture(gl, { image, generateMipmaps: true, minFilter: gl.LINEAR_MIPMAP_LINEAR, anisotropy: 8 })
@@ -152,11 +154,15 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     if (photo) {
       entry.photo = true
       const image = new Image()
-      image.src = photo
-      image.decode().then(() => {
+      const fetched = (src) => {
+        image.src = src
+        return image.decode()
+      }
+      // Without the copy for phones, the full picture does.
+      fetched(small ? close(photo) : photo).catch(() => fetched(photo)).then(() => {
         queue.push(() => {
           const c = document.createElement('canvas')
-          c.width = small ? 800 : 1440
+          c.width = small ? 1200 : 1440
           c.height = c.width / 1.6
           c.getContext('2d', { alpha: false }).drawImage(image, 0, 0, c.width, c.height)
           show('screen', c)
@@ -266,11 +272,19 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
         p.map = toTexture(image)
         gsap.to(p, { ready: 1, duration: 0.6 })
       })
-    image.src = src.replace('/work/', '/work/small/')
+    image.src = small ? close(src) : src.replace('/work/', '/work/small/')
   })
 
   /* Where the stack stands on the page: beside the text, or above it on a phone. */
-  const view = { w: 0, h: 0, dpr: 1, dist: 8, spot: [0.7, 0.5] }
+  // `dpr` is how sharp it is drawn while something moves, `full` once everything stands still.
+  const finger = matchMedia('(hover: none)').matches
+  const least = finger ? 1.25 : 0.8
+  const view = { w: 0, h: 0, dpr: 1, full: 1, dist: 8, spot: [0.7, 0.5] }
+  function sharpen(dpr) {
+    renderer.dpr = dpr
+    renderer.setSize(view.w, view.h)
+    canvas.style.width = canvas.style.height = ''
+  }
   function resize() {
     view.w = canvas.clientWidth
     view.h = canvas.clientHeight
@@ -279,9 +293,9 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     const tan = 2 * Math.tan((FOV * Math.PI) / 360)
     view.dist = Math.max(2.6 / (tan * aspect * rw), 1.36 / (tan * rh))
     view.spot = [cx, 1 - cy]
-    renderer.dpr = view.dpr
-    renderer.setSize(view.w, view.h)
-    canvas.style.width = canvas.style.height = ''
+    // With a mouse it never quite stands still, so there it has one sharpness.
+    view.full = finger ? Math.max(view.dpr, Math.min(devicePixelRatio || 1, 3, Math.sqrt(6e6 / (view.w * view.h)))) : view.dpr
+    sharpen(view.dpr)
     camera.perspective({ aspect })
     programs.ground.uniforms.uAspect.value = aspect
   }
@@ -294,12 +308,10 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
 
   /** `at` is the item in front and how far it has been passed, `open` is how far each one is swung open. */
   // `lift` moves the picture up, in screen heights. `frame` is where the name stands, in pixels.
-  let awake = 0 // when the last animation on the sheets is over
-  const stir = () => (awake = performance.now() + 2600)
   const want = { at: 0, open: items.map(() => 0), show: true, lift: 0, frame: { mid: 300, half: 60, unit: 200 } }
   const now = { at: 0, open: items.map(() => 0), mx: 0, my: 0, face: 0, intro: calm() ? 1 : 0 }
   const mouse = { x: 0, y: 0 }
-  const sway = () => (calm() ? 0 : Math.sin(performance.now() / 2000) * 0.025)
+  const sway = () => (calm() || finger ? 0 : Math.sin(performance.now() / 2000) * 0.025)
 
   /** Puts the sheets one behind the other, with the light between them. */
   function spread(stack) {
@@ -346,17 +358,7 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
   const mvp = new Mat4()
   const middle = new Vec3()
   const DEPTH = 1200
-  const finger = matchMedia('(hover: none)').matches
   let formShapes = null
-  let settled = 0
-  let seen = ''
-  /** With no mouse nothing moves by itself, so a phone can rest until something changes. */
-  const resting = (box) => {
-    const place = `${box.left} ${box.top} ${box.width} ${box.height} ${view.w} ${view.h} ${form.face}`
-    const same = place === seen
-    seen = place
-    return finger && same && settled > 8 && !queue.length && performance.now() > awake
-  }
   function poseForm(box, dt) {
     const stack = pose(LAST, 0)
     const wide = box.width / box.height
@@ -369,7 +371,7 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
         // What is engraved on the other two has to fit the new width.
         forget(new Set([LAST - 1]))
         load(LAST)
-        stir()
+        fresh = true
       }
     } else if (stack.wide !== formShapes.wide) stack.cut(formShapes.wide, formShapes)
 
@@ -378,7 +380,7 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     now.face = calm() ? form.face : Math.abs(aim - now.face) < 0.002 ? aim : mix(now.face, aim, 1 - Math.exp(-dt * 4.5))
     const f = now.face
     const free = 1 - f
-    const turn = mix(-0.86, 0, f) + (finger ? 0 : sway() + now.mx * 0.09) * free
+    const turn = mix(-0.86, 0, f) + (sway() + now.mx * 0.09) * free
     stack.gap = mix(0.98, 0.5, f) * Math.min(1, 0.45 + wide * 0.4)
     stack.clear = 1 - smooth(0.4, 0.75, f)
     stack.solid = mix(0.62, 0.93, smooth(0, 0.6, f))
@@ -421,13 +423,28 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     const css = [a[0], a[1], -DEPTH * a[2], a[2], d[0], d[1], -DEPTH * d[2], d[2], 0, 0, 1, -1 / DEPTH, c[0], c[1], 0, 1].map((v) => v.toFixed(7))
     const value = now.face === 1 ? 'none' : `matrix3d(${css})`
     const { style } = form.el
-    settled = style.transform === value ? settled + 1 : 0
-    if (settled) return
     style.transform = value
     // While it is tilted it is one picture for the graphics card, which is cheaper to move.
     style.willChange = value === 'none' ? '' : 'transform'
   }
 
+  /** Everything that can move, as one row of numbers. The same row twice means the same picture. */
+  function pictured(k, box) {
+    const row = [now.at, now.intro, now.mx, now.my, now.open[k], now.open[k + 1] ?? 0, now.face, want.lift, want.frame.mid / view.h, want.frame.unit / view.h]
+    if (box) row.push(box.left / view.w, box.top / view.h, box.width / view.w, box.height / view.h)
+    if (k === 0) row.push(ring.turned, ...ring.panels.flatMap((p) => [p.flare, p.ready]))
+    for (const s of stacks) {
+      const ready = loaded.get(s.item)?.ready
+      row.push(s.beam.on, s.beam.on && s.beam.head, ...s.sheets.flatMap((sheet) => [sheet.flare, sheet.ring, ready?.[sheet.name].v ?? 0]))
+    }
+    return row
+  }
+  const change = (a, b) => (a.length === b.length ? a.reduce((most, v, i) => Math.max(most, Math.abs(v - b[i])), 0) : 1)
+
+  let before = [] // the row of the last frame
+  let drawn = [] // the row that is on the screen
+  let fresh = true // something changed that the rows do not show
+  let quiet = 0 // frames in a row in which nothing moved to speak of
   let slow = 0
   let frames = 0
   let last = 0
@@ -439,7 +456,7 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     last = seconds
     if (stale) {
       stale = false
-      stir()
+      fresh = true
       resize()
     }
     if (!view.w) return
@@ -454,7 +471,6 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     const k = clamp(Math.floor(now.at), 0, items.length - 1)
     const u = now.at - k
     const box = k === LAST && form.slot ? form.slot.getBoundingClientRect() : null
-    if (box && resting(box)) return
     for (const s of stacks) s.root.visible = false
     ring.root.visible = k === 0
     let [cx, up] = [view.spot[0], view.spot[1] + want.lift]
@@ -480,6 +496,16 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     load(k + 1)
     forget(new Set([k - 1, k, k + 1, k + 2]))
 
+    // On a phone the pictures are drawn as sharp as its screen can show as soon as they stand still, and after that not again until something moves.
+    const row = pictured(k, box)
+    quiet = (change(row, before) * 16) / delta < 0.0012 ? quiet + 1 : 0
+    before = row
+    const dpr = quiet > 2 ? view.full : view.dpr
+    if (renderer.dpr !== dpr) sharpen(dpr)
+    else if (!fresh && change(row, drawn) < 0.0002) return
+    fresh = false
+    drawn = row
+
     if (!box) {
       // Shifts the picture like a view camera, so the stack stays free of wide-angle distortion.
       camera.projectionMatrix[8] = -(2 * cx - 1)
@@ -494,10 +520,10 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     if (box) layForm(stackOf(LAST), box)
 
     // Too slow for this device: draw fewer pixels.
-    if (++frames > 12) {
+    if (dpr === view.dpr && ++frames > 12) {
       slow = mix(slow || 16, Math.min(delta, 120), 0.08)
-      if (slow > 28 && view.dpr > 0.8) {
-        view.dpr = Math.max(0.8, view.dpr * (delta > 60 ? 0.6 : 0.8))
+      if (slow > 28 && view.dpr > least) {
+        view.dpr = Math.max(least, view.dpr * (delta > 60 ? 0.6 : 0.8))
         slow = 0
         frames = 0
         stale = true
@@ -529,7 +555,6 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
   function touch(k, i, [x, y]) {
     const stack = stackOf(k)
     if (stack.item !== k) return
-    stir()
     const s = stack.sheets[i]
     s.hit = [x, y]
     run(stack, gsap.timeline().fromTo(s, { ring: 0.001, flare: 1 }, { ring: 1, duration: 1.1, ease: 'power2.out' }).to(s, { flare: 0, duration: 1.4, ease: 'power2.out' }, 0).set(s, { ring: 0 }, 1.1))
@@ -558,7 +583,7 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
     redraw(k, sheets) {
       const entry = loaded.get(k)
       if (!entry) return
-      stir()
+      fresh = true
       for (const [name, image] of Object.entries(sheets)) {
         const t = entry.sheets[name]
         if (!t) continue
@@ -571,7 +596,6 @@ export function createStage(canvas, pictures, items, { onLost, form }) {
       now.at = want.at
       now.open = [...want.open]
       now.face = 0
-      stir()
     },
     begin() {
       if (now.intro === 0) gsap.to(now, { intro: 1, duration: 2.2, ease: 'power3.inOut' })

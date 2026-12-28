@@ -7,7 +7,15 @@ function Gallery({ project: { name, screens } }) {
   const [at, setAt] = useState(0)
   return (
     <figure className="gallery">
-      <div>{screens.map((s, i) => <img key={s.src} src={s.src} alt={`${name}: ${s.caption.toLowerCase()}`} width="1800" height="1125" loading="lazy" data-on={i === at} aria-hidden={i !== at} />)}</div>
+      <div>
+        {screens.map((s, i) => (
+          <picture key={s.src}>
+            {/* A phone gets the page as a phone shows it. The desktop page would be too small to read there. */}
+            <source media="(max-width: 639px)" srcSet={s.src.replace('/work/', '/work/phone/')} width="1080" height="1350" />
+            <img src={s.src} alt={`${name}: ${s.caption.toLowerCase()}`} width="1800" height="1125" loading="lazy" data-on={i === at} aria-hidden={i !== at} />
+          </picture>
+        ))}
+      </div>
       <figcaption>
         {screens.length === 1 ? <p>{screens[0].caption}</p> : screens.map((s, i) => <button key={s.src} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{s.caption}</button>)}
       </figcaption>
